@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    kotlin("plugin.serialization") version "2.1.0"
 }
 
 android {
@@ -61,4 +62,16 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$versionViewModel")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$versionViewModel")
 
+    val versionRetrofit = "3.0.0"
+    implementation("com.squareup.retrofit2:retrofit:$versionRetrofit")
+    // Retrofit with Scalar Converter
+    implementation("com.squareup.retrofit2:converter-scalars:$versionRetrofit")
+
+    implementation("com.squareup.retrofit2:retrofit:$versionRetrofit")
+    implementation("com.squareup.retrofit2:converter-kotlinx-serialization:$versionRetrofit")
+    // Kotlinx Serialization JSON
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+
+    // Coil para descargar y mostrar imágenes remotas de forma asíncrona en Jetpack Compose (AsyncImage)
+    implementation("io.coil-kt:coil-compose:2.7.0")
 }
